@@ -1,0 +1,28 @@
+name: MyBank
+options:
+  bundleIdPrefix: com.mybank
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  MyBank:
+    type: application
+    platform: iOS
+    sources:
+      - path: MyBank
+        excludes:
+          - Tests
+    settings:
+      base:
+        INFOPLIST_KEY_NSFaceIDUsageDescription: "Utilisé pour sécuriser l'accès à votre compte MyBank."
+        PRODUCT_BUNDLE_IDENTIFIER: com.mybank.demo
+        GENERATE_INFOPLIST_FILE: YES
+  MyBankTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: MyBank/Tests
+    dependencies:
+      - target: MyBank
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
